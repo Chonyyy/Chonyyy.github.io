@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clasificación de similitud entre códigos de C#, María Choy</title>
+<meta name="description" content="Cómo detectar copias en proyectos de C# por su estructura, con árboles de sintaxis y una red neuronal siamesa.">
+<link rel="canonical" href="https://chonyyy.github.io/investigacion.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Clasificación de similitud entre códigos de C#"><meta property="og:description" content="Cómo detectar copias en proyectos de C# por su estructura. Investigación de María Choy."><meta property="og:url" content="https://chonyyy.github.io/investigacion.html"><meta property="og:image" content="https://chonyyy.github.io/compartir-investigacion.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3032'/%3E%3Cpath d='M4 24L12 11l6 8 4-5 6 10z' fill='%23f2a678'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="paginas.css">
+<style>
+h1{view-transition-name:t-inv}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,4vw,64px);margin-top:28px}
+pre{margin:0;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,Menlo,monospace;min-height:16.2em;color:#cfeae0}pre mark{background:#f2a67833;color:#ffd2b3;border-radius:3px;box-shadow:0 0 0 3px #f2a67833}
+.par svg{display:block;width:100%;max-width:560px;height:auto}.par line{stroke:#5d8f88;stroke-width:2}.par rect{fill:#1b4849}.par text{fill:#cfeae0;font:600 14px Archivo,sans-serif;text-anchor:middle}
+.par .si rect{fill:var(--cobre)}.par .si text{fill:var(--tinta)}
+.res{font-stretch:125%;font-weight:700;font-size:clamp(20px,2.3vw,28px);line-height:1.2;margin-top:24px;max-width:none;min-height:2.4em}
+.vec{display:grid;gap:10px;margin-top:28px}.vec div{display:grid;grid-template-columns:minmax(96px,170px) 1fr 74px;gap:16px;align-items:center}
+.vec i{display:block;height:13px;border-radius:2px;background:var(--menta);transform-origin:left;transition:transform .32s var(--sale)}.vec i+i{background:var(--cobre);margin-top:3px}.vec b{font-variant-numeric:tabular-nums;text-align:right}.vec .ig{opacity:.62}
+.ley{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:22px;font-size:16px}.ley span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:2px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.red{display:block;width:100%;height:auto;margin-top:clamp(28px,4vw,48px)}.red text{font:600 19px Archivo,sans-serif;text-anchor:middle;fill:#eef7f3}.red .o{fill:var(--tinta)}
+.red.ch{display:none}@media(max-width:700px){.red.an{display:none}.red.ch{display:block}#ta{order:1}#cb{order:2;margin-top:16px}#tb{order:3}.par text{font-size:12.5px}pre{min-height:0}.par{grid-template-columns:minmax(0,1fr)}.vec div{grid-template-columns:92px 1fr 52px;gap:10px;font-size:15px}}
+</style>
+</head>
+<body>
+<header class="osc"><div class="in">
+<nav class="top" aria-label="Principal"><a class="atras" id="atras" href="index.html#investigacion"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1L2 7l6 6M2 7h15"/></svg>Atrás</a><a class="yo" href="index.html">María Choy</a><a href="reproductor.html">Reproductor</a><a href="index.html#contacto">Contacto</a></nav>
+<div class="cab"><h1>Clasificación de similitud entre códigos de C#</h1><div><p>Si alguien copia un programa y le cambia los nombres, el texto ya no coincide, pero su estructura sí. Esta investigación entrena una red neuronal para reconocer esas copias.</p>
+<p class="nota">Con Rodrigo García Gómez y Alberto Fernández Oliva. Revista de Ciencias Matemáticas, Universidad de La Habana, diciembre de 2024.</p>
+<div class="fila"><a class="b" href="https://revistas.uh.cu/rcm/article/view/11135">Leer el artículo</a><a class="ir" href="https://github.com/Chonyyy/Code_Similarity">Ver el código</a></div></div></div>
+</div></header>
+<main>
+<section class="osc" style="padding-bottom:clamp(56px,8vw,104px)"><div class="in">
+<h2 style="font-size:clamp(22px,2.4vw,30px);margin-bottom:18px">¿Qué le cambiarías para que no parezca copia?</h2>
+<div class="opc" role="group" aria-label="Cambio en el segundo programa"><button data-m="0">Los nombres</button><button data-m="1">El bucle</button><button data-m="2">La condición</button><button data-m="3">Nada: es otro programa</button></div>
+<div class="par"><pre id="ca" tabindex="0" aria-label="Programa original"></pre><pre id="cb" tabindex="0" aria-label="Segundo programa"></pre><svg id="ta" role="img"></svg><svg id="tb" role="img"></svg></div>
+<p class="res" id="res" role="status"></p><p class="nota">En cobre, las partes del árbol que coinciden. Es una versión reducida, hecha para esta web.</p>
+</div></section>
+
+<section class="sec luz"><div class="in dosc"><h2>El problema empieza en el aula</h2><div><p>En la asignatura de Programación de la Universidad de La Habana, buena parte de la nota depende de proyectos. Comparar a mano todos los de un curso, de dos en dos, no es viable.</p><p>Además, una copia casi nunca es idéntica: se renombran las clases, se cambia un <code>foreach</code> por un <code>for</code> o se reordena el código. Por eso había que comparar cómo está construido el programa, no cómo está escrito.</p></div></div></section>
+
+<section class="sec ver"><div class="in">
+<div class="dosc"><h2>Cada programa se vuelve una lista de números</h2><div><p>ANTLR lee el código y construye su árbol de sintaxis. Después se recorre el árbol y se mide: cuántos nodos tiene, qué profundidad, cuántos bucles, condiciones, métodos o variables.</p><p>Los nombres también cuentan. Word2Vec los convierte en vectores, para saber si dos nombres distintos se usan de forma parecida.</p></div></div>
+<div class="ley"><span style="--c:#a5dcc9">Programa original</span><span style="--c:#f2a678" id="cual">Con otros nombres</span></div>
+<div class="vec" id="vec"></div>
+<p class="res" id="dist"></p>
+<div class="opc" role="group" aria-label="Cambio en el segundo programa" style="margin-top:16px"><button data-m="0">Los nombres</button><button data-m="1">El bucle</button><button data-m="2">La condición</button><button data-m="3">Otro programa</button></div>
+</div></section>
+
+<section class="sec osc"><div class="in">
+<div class="dosc"><h2>Dos ramas iguales que aprenden a comparar</h2><div><p>Restar esas listas no basta: una diferencia de un nodo importa poco, y una de diez métodos importa mucho. Una red siamesa aprende cuánto pesa cada cosa.</p><p>Los dos programas pasan por la misma red, con los mismos pesos. Lo que sale de cada rama se compara con la distancia L1, y de ahí sale la probabilidad de que sean copias.</p></div></div>
+<svg class="red an" viewBox="0 0 1120 300" role="img" aria-label="Dos programas pasan por redes con pesos compartidos, se mide su distancia y se decide si son similares"><g fill="none" stroke="#5d8f88" stroke-width="3"><path d="M190 70H290M190 230H290M590 70H680M590 230H680M760 70L850 130M760 230L850 170M960 150H1000M440 112V188"/></g><g fill="#1b4849"><rect x="20" y="36" width="170" height="68" rx="5"/><rect x="20" y="196" width="170" height="68" rx="5"/></g><g fill="#2e6862"><rect x="290" y="28" width="300" height="84" rx="5"/><rect x="290" y="188" width="300" height="84" rx="5"/></g><circle cx="720" cy="70" r="40" fill="#a5dcc9"/><circle cx="720" cy="230" r="40" fill="#a5dcc9"/><rect x="840" y="112" width="120" height="76" rx="5" fill="#f2a678"/><text x="105" y="77">Programa A</text><text x="105" y="237">Programa B</text><text x="440" y="77">Capas de la red</text><text x="440" y="237">Capas de la red</text><rect x="346" y="131" width="188" height="38" rx="5" fill="#0d3032"/><text x="440" y="156" fill="#a5dcc9" style="fill:#a5dcc9">mismos pesos</text><text class="o" x="720" y="77">a</text><text class="o" x="720" y="237">b</text><text class="o" x="900" y="156">|a − b|</text><text x="1052" y="143">¿Es una</text><text x="1052" y="169">copia?</text></svg>
+<svg class="red ch" viewBox="0 0 360 560" role="img" aria-label="Dos programas pasan por redes con pesos compartidos, se mide su distancia y se decide si son similares"><g fill="none" stroke="#5d8f88" stroke-width="3"><path d="M90 60V100M270 60V100M90 210V262M270 210V262M90 330L150 380M270 330L210 380M180 440V484"/></g><g fill="#1b4849"><rect x="14" y="6" width="152" height="54" rx="5"/><rect x="194" y="6" width="152" height="54" rx="5"/></g><g fill="#2e6862"><rect x="14" y="100" width="152" height="110" rx="5"/><rect x="194" y="100" width="152" height="110" rx="5"/></g><circle cx="90" cy="296" r="34" fill="#a5dcc9"/><circle cx="270" cy="296" r="34" fill="#a5dcc9"/><rect x="110" y="380" width="140" height="60" rx="5" fill="#f2a678"/><text x="90" y="40">Programa A</text><text x="270" y="40">Programa B</text><text x="90" y="150">Capas de</text><text x="90" y="174">la red</text><text x="270" y="150">Capas de</text><text x="270" y="174">la red</text><text x="180" y="244" style="fill:#a5dcc9">mismos pesos</text><text class="o" x="90" y="303">a</text><text class="o" x="270" y="303">b</text><text class="o" x="180" y="417">|a − b|</text><text x="180" y="514">¿Es una copia?</text></svg>
+</div></section>
+
+<section class="sec cob luz"><div class="in"><h2>Tres decisiones que marcaron el resultado</h2><div class="tres">
+<div><h3>Mejor una falsa alarma que una copia sin ver</h3><p>La función de pérdida y el umbral se ajustaron para no dejar pasar copias, aunque el modelo señale de más. Una falsa alarma la descarta el profesor en un momento. Una copia que no se detecta no la revisa nadie.</p></div>
+<div><h3>Crear las copias para poder entrenar</h3><p>No había una colección de plagios etiquetados en C#. Se generaron pares con varias inteligencias artificiales y se añadieron proyectos reales de estudiantes, con copias hechas a mano como las haría un alumno.</p></div>
+<div><h3>Poner al día la gramática de C#</h3><p>La gramática disponible para ANTLR se quedaba en C# 6 y rompía el árbol con código moderno. Se amplió con la sintaxis de versiones posteriores, hasta C# 12.</p></div>
+</div></div></section>
+
+<section class="sec luz"><div class="in dosc"><h2>Qué consigue y dónde se queda corto</h2><div><p>Se probó con cuatro proyectos reales de la asignatura: Moogle, Dominó, Hulk y Wall-E. Encontró todas las copias preparadas para la prueba.</p><p>A cambio, también señaló parejas que no lo eran. Sirve para decirle al profesor dónde mirar primero, no para acusar a nadie por su cuenta.</p></div></div></section>
+</main>
+<footer class="osc sec"><div class="in sig"><div><p class="nota">Otro proyecto</p><h2 style="margin-top:8px"><a href="reproductor.html">Reproductor de música distribuido</a></h2></div><a class="b" href="index.html#contacto">Escríbeme</a></div></footer>
+<script>
+// Atrás: vuelve al punto exacto de donde venías; si entraste directo, va a su sección de la portada
+document.getElementById('atras').onclick=e=>{if(document.referrer.startsWith(location.origin+'/')&&history.length>1){e.preventDefault();history.back()}};
+{
+const C=['int Mayores(int[] notas, int corte)','{','  int total = 0;','  foreach (int n in notas)','  {','    if (n > corte)','      total++;','  }','  return total;','}'];
+const T=['Método',['Parám.'],['Parám.'],['Bloque',['='],['foreach',['if',['>'],['++']]],['return']]];
+const A={c:C,t:T,v:2};
+const B=[
+{n:'Con otros nombres',c:['int Contar(int[] datos, int limite)','{','  int suma = 0;','  foreach (int d in datos)','  {','    if (d > limite)','      suma++;','  }','  return suma;','}'],t:T,v:2,m:'El texto es otro, el árbol es idéntico.'},
+{n:'Con otro bucle',c:['int Mayores(int[] notas, int corte)','{','  int total = 0;','  for (int i = 0; i < notas.Length; i++)','  {','    if (notas[i] > corte)','      total++;','  }','  return total;','}'],t:['Método',['Parám.'],['Parám.'],['Bloque',['='],['for',['<'],['++'],['if',['>'],['++']]],['return']]],v:2,m:'Cambia una rama. El resto del árbol lo delata.'},
+{n:'Con la condición al revés',c:['int Mayores(int[] notas, int corte)','{','  int total = 0;','  foreach (int n in notas)','  {','    if (n <= corte)','      continue;','    total++;','  }','  return total;','}'],t:['Método',['Parám.'],['Parám.'],['Bloque',['='],['foreach',['if',['<='],['contin.']],['++']],['return']]],v:2,m:'Hace lo mismo con la lógica invertida.'},
+{n:'Otro programa',c:['int Fact(int n)','{','  if (n < 2)','    return 1;','  return n * Fact(n - 1);','}'],t:['Método',['Parám.'],['Bloque',['if',['<'],['return']],['return',['*',['Fact',['−']]]]]],v:0,m:'Solo comparten lo que tiene cualquier método.'}];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nod=t=>1+t.slice(1).reduce((s,c)=>s+nod(c),0),pro=t=>1+Math.max(0,...t.slice(1).map(pro)),cu=(t,f)=>(f(t[0])?1:0)+t.slice(1).reduce((s,c)=>s+cu(c,f),0);
+const une=(a,b)=>{if(a[0]!==b[0])return[];const x=a.slice(1),y=b.slice(1),M=Array.from({length:x.length+1},()=>Array(y.length+1).fill([]));for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)M[i][j]=[M[i-1][j],M[i][j-1],[...M[i-1][j-1],...une(x[i-1],y[j-1])]].reduce((m,c)=>c.length>m.length?c:m);return[[a,b],...M[x.length][y.length]]};
+const copia=t=>[t[0],...t.slice(1).map(copia)];
+const dib=(id,t,si,d)=>{const L=[],E=[];let hoja=0;const pon=(n,z)=>{const h=n.slice(1).map(c=>pon(c,z+1)),x=h.length?(h[0].x+h[h.length-1].x)/2:hoja++,o={x,z,n};h.forEach(c=>E.push([o,c]));L.push(o);return o};pon(t,0);
+const V=innerWidth<700?350:520,W=Math.max(hoja,5),px=x=>(x+.5)*V/W,py=z=>22+z*58,w=Math.min(78,V/W-5),s=$(id),ab=x=>V<400&&W>6?({Método:'Mét.','Parám.':'Par.',Bloque:'Bloq.',return:'ret.'}[x]||x):x;s.setAttribute('viewBox',`0 0 ${V} 336`);s.setAttribute('aria-label',d);
+s.innerHTML=E.map(([a,b])=>`<line x1="${px(a.x)}" y1="${py(a.z)}" x2="${px(b.x)}" y2="${py(b.z)}"/>`).join('')+L.map(o=>`<g class="${si.has(o.n)?'si':''}"><rect x="${px(o.x)-w/2}" y="${py(o.z)-17}" width="${w}" height="34" rx="5"/><text x="${px(o.x)}" y="${py(o.z)+5}">${esc(ab(o.n[0]))}</text></g>`).join('')};
+const R=[['Nodos',p=>nod(p.t)],['Profundidad',p=>pro(p.t)],['Parámetros',p=>cu(p.t,x=>x==='Parám.')],['Variables',p=>p.v],['Bucles foreach',p=>cu(p.t,x=>x==='foreach')],['Bucles for',p=>cu(p.t,x=>x==='for')],['Condiciones if',p=>cu(p.t,x=>x==='if')],['Retornos',p=>cu(p.t,x=>x==='return')]];
+$('vec').innerHTML=R.map(([n])=>`<div><span>${n}</span><span aria-hidden="true"><i></i><i></i></span><b></b></div>`).join('');
+const bs=[...document.querySelectorAll('[data-m]')];let act=0;
+const ver=k=>{act=k;const b=B[k],ta=copia(A.t),tb=copia(b.t),m=une(ta,tb);
+$('ca').innerHTML=A.c.map(esc).join('\n');$('cb').innerHTML=b.c.map(l=>A.c.includes(l)?esc(l):l.replace(/^(\s*)(.*)$/,(_,s,r)=>s+'<mark>'+esc(r)+'</mark>')).join('\n');
+dib('ta',ta,new Set(m.map(x=>x[0])),'Árbol del programa original');dib('tb',tb,new Set(m.map(x=>x[1])),'Árbol del segundo programa');
+$('res').textContent=`Coinciden ${m.length} de los ${nod(ta)} nodos. ${b.m}`;$('cual').textContent=b.n;let d=0;
+[...$('vec').children].forEach((f,i)=>{const x=R[i][1](A),y=R[i][1](b),q=Math.max(...B.map(R[i][1]),x,1),[p,o]=f.querySelectorAll('i');p.style.transform=`scaleX(${x/q})`;o.style.transform=`scaleX(${y/q})`;f.querySelector('b').textContent=x===y?`${x}`:`${x} y ${y}`;f.className=x===y?'ig':'';d+=Math.abs(x-y)});
+$('dist').textContent=d?`Suma de diferencias: ${d}. ${k===3?'Es la pareja que más se aleja.':'Poca distancia para un código que se lee distinto.'}`:'Suma de diferencias: 0. Cambiar los nombres no mueve ni un número.';
+bs.forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===k))};
+bs.forEach(x=>x.onclick=()=>ver(+x.dataset.m));ver(0);matchMedia('(max-width:699px)').addEventListener('change',()=>ver(act));
+}
+</script>
+</body>
+</html>

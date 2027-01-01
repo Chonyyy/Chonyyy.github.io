@@ -6,12 +6,12 @@
 <title>María Choy, portafolio</title>
 <meta name="description" content="Portafolio de María de Lourdes Choy Fernández, desarrolladora Full Stack en La Habana.">
 <link rel="canonical" href="https://chonyyy.github.io/">
-<meta property="og:type" content="website"><meta property="og:title" content="María Choy, desarrolladora Full Stack"><meta property="og:description" content="Portafolio de María de Lourdes Choy Fernández, desarrolladora Full Stack en La Habana."><meta property="og:url" content="https://chonyyy.github.io/"><meta property="og:image" content="https://chonyyy.github.io/terreno.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="María Choy, desarrolladora Full Stack"><meta property="og:description" content="Portafolio de María de Lourdes Choy Fernández, desarrolladora Full Stack en La Habana."><meta property="og:url" content="https://chonyyy.github.io/"><meta property="og:image" content="https://chonyyy.github.io/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3032'/%3E%3Cpath d='M4 24L12 11l6 8 4-5 6 10z' fill='%23f2a678'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
 :root{--hondo:#0d3032;--verde:#2e6862;--menta:#a5dcc9;--cobre:#f2a678;--oxido:#8a3b2c;--claro:#f1f7f4;--tinta:#0b2526;--sale:cubic-bezier(.23,1,.32,1)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}html.sv{scroll-behavior:smooth}
 body{margin:0;color-scheme:light;background:var(--claro);color:var(--tinta);font:400 17px/1.6 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-stretch:125%;font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(30px,4.6vw,54px)}h3{font-size:clamp(23px,2.5vw,31px);line-height:1.12}
@@ -27,7 +27,10 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 :focus-visible{outline:3px solid var(--cobre);outline-offset:3px}.luz :focus-visible{outline-color:var(--oxido)}
 .nota{font-size:15px;opacity:.82}
 button,input,textarea{font:inherit;color:inherit}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@view-transition{navigation:auto}
+#t-inv{view-transition-name:t-inv}#t-rep{view-transition-name:t-rep}#repro{view-transition-name:v-rep}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.77,0,.175,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html.sv{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -76,8 +79,8 @@ pre{margin:0;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,Menlo,monospace
 @media(max-width:800px){.inv .cab,.par{grid-template-columns:minmax(0,1fr)}pre{min-height:0}}
 </style>
 <section class="sec inv luz" id="investigacion"><div class="in">
-<div class="cab"><h2>Clasificación de similitud entre códigos de C#</h2><div><p>Mi investigación detecta plagio en proyectos de C# por su estructura. Convierte cada programa en un árbol de sintaxis, lo resume en un vector y una red neuronal siamesa decide si se parecen.</p><p>Publicada en la Revista de Ciencias Matemáticas de la Universidad de La Habana, en diciembre de 2024.</p></div></div>
-<div class="fila"><a class="b" href="https://revistas.uh.cu/rcm/article/view/11135">Leer el artículo</a><a class="ir" href="https://github.com/Chonyyy/Code_Similarity">Ver el código</a></div>
+<div class="cab"><h2 id="t-inv">Clasificación de similitud entre códigos de C#</h2><div><p>Mi investigación detecta plagio en proyectos de C# por su estructura. Convierte cada programa en un árbol de sintaxis, lo resume en un vector y una red neuronal siamesa decide si se parecen.</p><p>Publicada en la Revista de Ciencias Matemáticas de la Universidad de La Habana, en diciembre de 2024.</p></div></div>
+<div class="fila"><a class="b" href="investigacion.html">Ver la investigación</a><a class="ir" href="https://revistas.uh.cu/rcm/article/view/11135">Leer el artículo</a><a class="ir" href="https://github.com/Chonyyy/Code_Similarity">Ver el código</a></div>
 <div class="comp"><h3>Compara la estructura de dos programas</h3>
 <div class="modos" role="group" aria-label="Segundo programa"><button data-m="0" aria-pressed="true">Cambiar los nombres</button><button data-m="1" aria-pressed="false">Cambiar el bucle</button><button data-m="2" aria-pressed="false">Otro algoritmo</button></div>
 <div class="par"><div><pre id="ca"></pre><svg id="ta" role="img"></svg></div><div><pre id="cb"></pre><svg id="tb" role="img"></svg></div></div>
@@ -118,7 +121,7 @@ input[type=range]{accent-color:var(--cobre);flex:1 1 120px;height:44px;margin:0}
 <div class="txt"><h3>Shell para Linux</h3><p class="fecha">Abril de 2023. C.</p><p>Intérprete de comandos a bajo nivel que ejecuta las instrucciones básicas del sistema operativo.</p><a class="ir" href="https://github.com/Chonyyy/MyShell">Ver el código original</a><p class="nota">Esta terminal es una recreación para la web: prueba a escribir ayuda.</p></div></article>
 
 <article class="caso"><div class="demo"><video id="repro" src="reproductor.mp4" poster="reproductor.jpg" width="1200" height="750" muted loop playsinline controls preload="none" aria-label="Grabación del reproductor: suena una canción, se filtra por género y se busca otra por título" style="display:block;width:100%;height:auto"></video></div>
-<div class="txt"><h3>Reproductor de música distribuido</h3><p class="fecha">2024. Python y JavaScript, en equipo.</p><p>Inspirado en Spotify. Las canciones se dividen en partes y se replican entre nodos organizados en anillos Chord, sin servidor central. Si cae un nodo, otros tienen la copia, y si cae el líder, se elige uno nuevo.</p><div class="fila" style="gap:0 24px"><a class="ir" href="https://github.com/Chonyyy/Spotify-front">Código del front</a><a class="ir" href="https://github.com/Chonyyy/Spotify">Código del back</a></div><p class="nota">Grabación de la app en marcha con ocho nodos. Las canciones y portadas son de ejemplo.</p></div></article>
+<div class="txt"><h3 id="t-rep">Reproductor de música distribuido</h3><p class="fecha">2024. Python y JavaScript, en equipo.</p><p>Inspirado en Spotify. Las canciones se dividen en partes y se replican entre nodos organizados en anillos Chord, sin servidor central. Si cae un nodo, otros tienen la copia, y si cae el líder, se elige uno nuevo.</p><a class="b" href="reproductor.html" style="margin:20px 0 6px">Apagar un nodo y ver qué pasa</a><div class="fila" style="gap:0 24px"><a class="ir" href="https://github.com/Chonyyy/Spotify-front">Código del front</a><a class="ir" href="https://github.com/Chonyyy/Spotify">Código del back</a></div><p class="nota">Grabación de la app en marcha con ocho nodos. Las canciones y portadas son de ejemplo.</p></div></article>
 
 <div class="dos">
 <article><div class="pic"><svg viewBox="0 0 560 300" aria-hidden="true" font-family="ui-monospace,Consolas,monospace" font-weight="700" font-size="24" text-anchor="middle"><g transform="translate(54 10)"><path d="M364 88L310 192M364 88L418 192" stroke="#5d8f88" stroke-width="3"/><path d="M226 140h40m-12-11l12 11-12 11" fill="none" stroke="#f2a678" stroke-width="4"/><g fill="#1b4849"><rect x="34" y="60" width="164" height="44" rx="5"/><rect x="34" y="118" width="164" height="44" rx="5"/><rect x="34" y="176" width="164" height="44" rx="5"/></g><g fill="#dff2ea"><text x="116" y="90">let</text><text x="116" y="148">x</text><text x="116" y="206">= 7</text></g><circle cx="364" cy="84" r="34" fill="#f2a678"/><circle cx="310" cy="196" r="34" fill="#a5dcc9"/><circle cx="418" cy="196" r="34" fill="#a5dcc9"/><g fill="#0b2526"><text x="364" y="92">=</text><text x="310" y="204">x</text><text x="418" y="204">7</text></g></g></svg></div>
@@ -133,12 +136,12 @@ input[type=range]{accent-color:var(--cobre);flex:1 1 120px;height:44px;margin:0}
 
 <style>
 .exp{background:var(--cobre)}.puesto{display:grid;grid-template-columns:1fr 1.5fr;gap:14px clamp(28px,6vw,96px);padding-top:clamp(40px,5vw,64px)}
-.puesto p+p{margin-top:12px}.puesto .d{margin-top:10px;font-weight:600}
+.puesto p+p{margin-top:12px}.hace{margin:18px 0 0;padding-left:20px;max-width:62ch}.hace li+li{margin-top:9px}.hace li::marker{color:var(--oxido)}.puesto .d{margin-top:10px;font-weight:600}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin:clamp(36px,5vw,60px) 0 0}dt{font-stretch:125%;font-weight:700;font-size:20px;margin-bottom:6px}dd{margin:0}
 @media(max-width:760px){.puesto{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px}}
 </style>
-<section class="sec exp luz" id="experiencia"><div class="in"><h2>Experiencia y formación</h2>
-<div class="puesto"><div><h3>SBY Technologies</h3><p class="d">Desarrolladora Full Stack<br>09/2024 – Presente</p></div><div><p>Proyecto para el sector minero. Empecé en Quality Assurance con Postman y Selenium, pasé a frontend con Vue.js y después a Full Stack, con APIs RESTful en C# y Entity Framework sobre PostgreSQL.</p><p>También uso CesiumJS para visualizar terrenos y operaciones en 3D.</p></div></div>
+<section class="sec exp luz" id="experiencia"><div class="in"><div class="fila" style="justify-content:space-between;align-items:center;gap:20px"><h2>Experiencia y formación</h2><a class="b" style="background:var(--hondo);color:#fff" href="CV_Maria_Choy.pdf" download>Descargar mi CV</a></div>
+<div class="puesto"><div><h3>SBY Technologies</h3><p class="d">Desarrolladora Full Stack<br>Plataforma web 3D para el sector minero<br>09/2024 – Presente</p></div><div><p>Comenzó en QA, con el diseño y la ejecución de pruebas funcionales y de regresión con Postman y Selenium. Después pasó a frontend y, de ahí, a Full Stack.</p><ul class="hace"><li>Desarrolla interfaces con Vue 3, Nuxt, TypeScript y Pinia, con componentes reutilizables y adaptables a cada pantalla.</li><li>Representa terrenos, modelos y operaciones mineras en 3D con CesiumJS y 3D Tiles, con herramientas de medición y análisis.</li><li>Desarrolla microservicios y APIs RESTful en C#/.NET con Entity Framework, CQRS y comunicación por eventos mediante Azure Service Bus.</li><li>Modela y consulta datos geoespaciales en PostgreSQL/PostGIS, incluidas las migraciones.</li><li>Procesa e integra archivos técnicos: Excel, DXF, KML, GeoJSON y modelos 3D.</li><li>Optimiza la carga y el procesamiento de geometrías de gran volumen.</li><li>Escribe pruebas automatizadas con NUnit y Vitest, y documenta APIs con OpenAPI.</li><li>Trabaja con Scrum, Jira y GitHub: sprints, revisiones de código y planificación de entregas.</li></ul></div></div>
 <div class="puesto"><div><h3>ECOCEM</h3><p class="d">Desarrolladora de Software<br>03/2023 – 01/2025</p></div><div><p>Aplicación corporativa creada desde cero para digitalizar los procesos de una comercializadora de cemento, dentro de un proyecto experimental con la Universidad de La Habana.</p><p>Frontend en React, backend en C# con Entity Framework y diseño de la base de datos relacional.</p></div></div>
 <div class="puesto"><div><h3>Universidad de La Habana</h3><p class="d">09/2021 – 04/2025</p></div><div><p>Licenciatura en Ciencias de la Computación, Facultad de Matemática y Computación (MATCOM).</p></div></div>
 </div></section>
@@ -162,6 +165,8 @@ footer{background:var(--hondo);color:#eef7f3}footer .in{display:grid;grid-templa
 <div class="fila"><button class="b" id="abrir">Abrir en mi correo</button><button class="b q" type="button" id="copiar">Copiar mensaje</button></div><p id="est" role="status"></p></form></div></footer>
 
 <script>
+// Al llegar desde otra página se salta directo a la sección; el desplazamiento suave es solo dentro de la portada
+addEventListener('load',()=>setTimeout(()=>document.documentElement.classList.add('sv'),400));
 { // Menú móvil
 const b=document.getElementById('menu'),n=document.getElementById('nav'),set=v=>{n.classList.toggle('ab',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Cerrar':'Menú'};
 b.onclick=()=>set(!n.classList.contains('ab'));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
