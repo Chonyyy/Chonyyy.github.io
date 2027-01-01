@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>María Choy, portafolio</title>
+<meta name="description" content="Portafolio de María de Lourdes Choy Fernández, desarrolladora Full Stack en La Habana.">
+<link rel="canonical" href="https://chonyyy.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="María Choy, desarrolladora Full Stack"><meta property="og:description" content="Portafolio de María de Lourdes Choy Fernández, desarrolladora Full Stack en La Habana."><meta property="og:url" content="https://chonyyy.github.io/"><meta property="og:image" content="https://chonyyy.github.io/terreno.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3032'/%3E%3Cpath d='M4 24L12 11l6 8 4-5 6 10z' fill='%23f2a678'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{--hondo:#0d3032;--verde:#2e6862;--menta:#a5dcc9;--cobre:#f2a678;--oxido:#8a3b2c;--claro:#f1f7f4;--tinta:#0b2526;--sale:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color-scheme:light;background:var(--claro);color:var(--tinta);font:400 17px/1.6 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,54px)}h3{font-size:clamp(23px,2.5vw,31px);line-height:1.12}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.in{width:min(1240px,100%);margin:auto;padding-inline:clamp(20px,4.4vw,56px)}
+.sec{padding-block:clamp(72px,10vw,136px)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:4px;font:600 16px/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer;background:var(--cobre);color:var(--tinta);transition:transform .16s var(--sale),background-color .16s ease}
+.b.q{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.b:active{transform:scale(.97)}
+@media(hover:hover){.b:hover{background:#ffc09a}.b.q:hover{background:#a5dcc92e}}
+[hidden]{display:none!important}
+.ir{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+:focus-visible{outline:3px solid var(--cobre);outline-offset:3px}.luz :focus-visible{outline-color:var(--oxido)}
+.nota{font-size:15px;opacity:.82}
+button,input,textarea{font:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#inicio{position:relative;height:100svh;min-height:640px;max-height:1000px;color:#eef7f3;background:linear-gradient(#0d3032,#2e6862 46%);overflow:hidden;isolation:isolate}
+#inicio canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#inicio.fijo{background:var(--verde) url(terreno.jpg) 62% 100%/cover}
+.top{display:flex;align-items:center;gap:30px;padding-block:20px;position:relative;z-index:5}
+.top b{margin-right:auto;font-stretch:125%;font-size:18px}.top nav{display:flex;gap:30px}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:16px}
+@media(hover:hover){.top nav a:hover{text-decoration:underline}}
+#menu{display:none}
+.porta{padding-top:clamp(20px,6vh,64px)}
+h1{font-size:clamp(30px,5.5vw,70px);line-height:1}
+.porta p{font-size:clamp(18px,1.6vw,20px);line-height:1.5;margin:22px 0 28px;max-width:27em}
+.fila{display:flex;flex-wrap:wrap;gap:12px}.porta .q{background:#0d3032}
+#pausa{position:absolute;right:max(clamp(20px,4.4vw,56px),calc(50vw - 564px));bottom:22px;background:#0d3032d9;color:#eef7f3;min-height:44px;font-size:15px;padding:8px 16px}
+@media(max-width:760px){#menu{display:inline-flex;background:#0d3032;color:#eef7f3;min-height:44px}
+.top nav{position:absolute;right:clamp(20px,4.4vw,56px);top:72px;flex-direction:column;gap:0;background:var(--claro);color:var(--tinta);border-radius:6px;padding:8px;min-width:210px;transform-origin:top right;visibility:hidden;opacity:0;transform:scale(.96);transition:opacity .14s ease,transform .18s var(--sale),visibility 0s .18s}
+.top nav.ab{visibility:visible;opacity:1;transform:none;transition-delay:0s}.top nav a{padding-inline:14px;min-height:48px}}
+</style>
+<header id="inicio">
+<canvas id="terreno" aria-hidden="true"></canvas>
+<div class="in top"><b>María Choy</b><button class="b" id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Secciones"><a href="#investigacion">Investigación</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav></div>
+<div class="in porta"><h1>María de Lourdes<br>Choy Fernández</h1>
+<p>Desarrolladora Full Stack en La Habana. De la base de datos al terreno en 3D que se mueve en tu pantalla.</p>
+<div class="fila"><a class="b" href="#proyectos">Ver proyectos</a><a class="b q" href="#contacto">Escríbeme</a></div></div>
+<button class="b" id="pausa" aria-pressed="false">Pausar terreno</button>
+</header>
+
+<main>
+<style>
+.inv .cab{display:grid;grid-template-columns:1.25fr 1fr;gap:24px clamp(28px,6vw,96px);align-items:end}
+.inv .cab p+p{margin-top:14px}.inv .fila{margin-top:28px;gap:6px 24px}.inv .b{background:var(--hondo);color:#fff}
+@media(hover:hover){.inv .b:hover{background:var(--verde)}}
+.comp{margin-top:clamp(40px,6vw,72px);background:var(--hondo);color:#eef7f3;border-radius:8px;padding:clamp(20px,3.4vw,44px)}
+.modos{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.modos button{min-height:44px;padding:8px 18px;border-radius:4px;border:0;background:#1b4849;cursor:pointer;font-weight:600;font-size:16px;transition:background-color .16s ease,transform .16s var(--sale)}
+.modos button:active{transform:scale(.97)}.modos [aria-pressed=true]{background:var(--menta);color:var(--tinta)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+pre{margin:0;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,Menlo,monospace;min-height:10.2em;color:#cfeae0}
+.par svg{display:block;width:100%;max-width:520px;height:auto;margin-top:14px}
+.par line{stroke:#5d8f88;stroke-width:2}.par rect{fill:#1b4849;transition:fill .22s ease}.par text{fill:#cfeae0;font:600 13.5px Archivo,sans-serif;text-anchor:middle}
+.par .si rect{fill:var(--cobre)}.par .si text{fill:var(--tinta)}
+#res{font-stretch:125%;font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.2;margin:28px 0 6px}
+@media(max-width:800px){.inv .cab,.par{grid-template-columns:minmax(0,1fr)}pre{min-height:0}}
+</style>
+<section class="sec inv luz" id="investigacion"><div class="in">
+<div class="cab"><h2>Clasificación de similitud entre códigos de C#</h2><div><p>Mi investigación detecta plagio en proyectos de C# por su estructura. Convierte cada programa en un árbol de sintaxis, lo resume en un vector y una red neuronal siamesa decide si se parecen.</p><p>Publicada en la Revista de Ciencias Matemáticas de la Universidad de La Habana, en diciembre de 2024.</p></div></div>
+<div class="fila"><a class="b" href="https://revistas.uh.cu/rcm/article/view/11135">Leer el artículo</a><a class="ir" href="https://github.com/Chonyyy/Code_Similarity">Ver el código</a></div>
+<div class="comp"><h3>Compara la estructura de dos programas</h3>
+<div class="modos" role="group" aria-label="Segundo programa"><button data-m="0" aria-pressed="true">Cambiar los nombres</button><button data-m="1" aria-pressed="false">Cambiar el bucle</button><button data-m="2" aria-pressed="false">Otro algoritmo</button></div>
+<div class="par"><div><pre id="ca"></pre><svg id="ta" role="img"></svg></div><div><pre id="cb"></pre><svg id="tb" role="img"></svg></div></div>
+<p id="res" aria-live="polite"></p><p class="nota">Ejemplo simplificado que solo compara árboles. El modelo del artículo usa la red neuronal siamesa.</p></div>
+</div></section>
+
+<style>
+.pro{background:var(--verde);color:#fff}
+.caso{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4.6vw,72px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.caso.inv2{grid-template-columns:1fr 1.55fr}.caso.inv2 .txt{order:-1}
+.txt .fecha{margin:8px 0 14px;color:#cdebe0}.txt .nota{margin-top:14px}.txt .ir{margin-top:8px}
+.demo{background:var(--hondo);border-radius:8px;overflow:hidden}
+#ciudad{display:block;width:100%;height:auto;aspect-ratio:48/28;cursor:crosshair;touch-action:manipulation}
+.mando{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:16px 20px 20px}
+.mando .b{min-height:44px;padding:8px 18px}.mando label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:16px;flex:1 1 200px}
+input[type=range]{accent-color:var(--cobre);flex:1 1 120px;height:44px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:4px 24px;padding:16px 20px 0;font-size:16px;font-variant-numeric:tabular-nums}.cta span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px}
+#term{height:300px;overflow-y:auto;padding:20px 20px 8px;font:15px/1.65 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dff2ea}
+#term .c{color:var(--cobre)}
+#linea{display:flex;align-items:center;gap:10px;padding:0 20px;border-top:1px solid #ffffff24;font:16px ui-monospace,Consolas,monospace}
+#linea label{color:var(--cobre)}#cmd{flex:1;background:none;border:0;height:52px;outline-offset:-3px}#linea .b{min-height:44px;padding:6px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 20px;border-top:1px solid #ffffff24}
+.chips button{min-height:44px;border:0;border-radius:4px;background:#1b4849;padding:6px 14px;cursor:pointer;font:15px ui-monospace,Consolas,monospace;transition:transform .16s var(--sale)}.chips button:active{transform:scale(.97)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:clamp(56px,8vw,112px)}
+.dos .pic{border-radius:8px;overflow:hidden;margin-bottom:22px;background:var(--hondo)}.dos svg{display:block;width:100%;height:auto}.dos article:nth-child(2) .pic,.dos article:nth-child(3) .pic{background:var(--cobre)}
+@media(max-width:860px){.caso,.caso.inv2{grid-template-columns:minmax(0,1fr)}.caso.inv2 .txt{order:0}.dos{grid-template-columns:minmax(0,1fr)}#term{height:260px}}
+</style>
+<section class="sec pro" id="proyectos"><div class="in">
+<h2>Proyectos académicos</h2>
+<article class="caso"><div class="demo"><canvas id="ciudad" width="1152" height="672" role="img" aria-label="Ciudad simulada: toca para infectar un punto"></canvas>
+<div class="cta" aria-live="off"><span style="--c:#4f968b">Sanos <b id="ns">0</b></span><span style="--c:#f2a678">Contagiados <b id="ni">0</b></span><span style="--c:#eef7f3">Recuperados o vacunados <b id="nr">0</b></span></div>
+<div class="mando"><button class="b" id="play">Iniciar</button><button class="b q" id="reset">Reiniciar</button><label for="vac">Vacunados <b id="vv">20 %</b><input type="range" id="vac" min="0" max="80" step="5" value="20"></label></div></div>
+<div class="txt"><h3>Simulación de control de enfermedades</h3><p class="fecha">Marzo de 2024. Python, en equipo.</p><p>Simula cómo se propaga un virus en una ciudad, con búsqueda A*, algoritmos genéticos y procesamiento de lenguaje natural.</p><a class="ir" href="https://github.com/Chonyyy/simulacion_control_enfermedades">Ver el código original</a><p class="nota">Toca la ciudad para empezar un brote. Es un modelo sencillo hecho para esta web.</p></div></article>
+
+<article class="caso inv2"><div class="demo"><div id="term" role="log" aria-label="Salida de la terminal" tabindex="0"></div>
+<form id="linea"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe un comando"><button class="b">Ejecutar</button></form>
+<div class="chips"><button>ls</button><button>whoami</button><button>cat contacto.txt</button><button>clear</button></div></div>
+<div class="txt"><h3>Shell para Linux</h3><p class="fecha">Abril de 2023. C.</p><p>Intérprete de comandos a bajo nivel que ejecuta las instrucciones básicas del sistema operativo.</p><a class="ir" href="https://github.com/Chonyyy/MyShell">Ver el código original</a><p class="nota">Esta terminal es una recreación para la web: prueba a escribir ayuda.</p></div></article>
+
+<article class="caso"><div class="demo"><video id="repro" src="reproductor.mp4" poster="reproductor.jpg" width="1200" height="750" muted loop playsinline controls preload="none" aria-label="Grabación del reproductor: suena una canción, se filtra por género y se busca otra por título" style="display:block;width:100%;height:auto"></video></div>
+<div class="txt"><h3>Reproductor de música distribuido</h3><p class="fecha">2024. Python y JavaScript, en equipo.</p><p>Inspirado en Spotify. Las canciones se dividen en partes y se replican entre nodos organizados en anillos Chord, sin servidor central. Si cae un nodo, otros tienen la copia, y si cae el líder, se elige uno nuevo.</p><div class="fila" style="gap:0 24px"><a class="ir" href="https://github.com/Chonyyy/Spotify-front">Código del front</a><a class="ir" href="https://github.com/Chonyyy/Spotify">Código del back</a></div><p class="nota">Grabación de la app en marcha con ocho nodos. Las canciones y portadas son de ejemplo.</p></div></article>
+
+<div class="dos">
+<article><div class="pic"><svg viewBox="0 0 560 300" aria-hidden="true" font-family="ui-monospace,Consolas,monospace" font-weight="700" font-size="24" text-anchor="middle"><g transform="translate(54 10)"><path d="M364 88L310 192M364 88L418 192" stroke="#5d8f88" stroke-width="3"/><path d="M226 140h40m-12-11l12 11-12 11" fill="none" stroke="#f2a678" stroke-width="4"/><g fill="#1b4849"><rect x="34" y="60" width="164" height="44" rx="5"/><rect x="34" y="118" width="164" height="44" rx="5"/><rect x="34" y="176" width="164" height="44" rx="5"/></g><g fill="#dff2ea"><text x="116" y="90">let</text><text x="116" y="148">x</text><text x="116" y="206">= 7</text></g><circle cx="364" cy="84" r="34" fill="#f2a678"/><circle cx="310" cy="196" r="34" fill="#a5dcc9"/><circle cx="418" cy="196" r="34" fill="#a5dcc9"/><g fill="#0b2526"><text x="364" y="92">=</text><text x="310" y="204">x</text><text x="418" y="204">7</text></g></g></svg></div>
+<h3>Compilador</h3><p class="fecha" style="margin:8px 0 14px;color:#cdebe0">Febrero de 2024. Python, en equipo.</p><p>Compilador para HULK, un lenguaje didáctico, con análisis léxico, sintáctico y semántico.</p><a class="ir" href="https://github.com/Chonyyy/hulk_compiler">Ver el código</a></article>
+<article><div class="pic"><svg viewBox="0 0 560 300" aria-hidden="true"><g transform="rotate(-8 180 160)"><rect x="104" y="62" width="150" height="206" rx="5" fill="#8a3b2c"/><circle cx="179" cy="146" r="42" fill="#f2a678"/><path d="M104 190q40-26 75 0t75 0v78H104z" fill="#5c2c28"/></g><g transform="rotate(8 380 160)"><rect x="306" y="62" width="150" height="206" rx="5" fill="#2e6862"/><path d="M306 216l48-74 36 46 20-26 46 54v52H306z" fill="#a5dcc9"/></g><rect x="200" y="34" width="160" height="220" rx="5" fill="#0d3032"/><path d="M280 76l17 37 40 5-30 27 8 40-35-20-35 20 8-40-30-27 40-5z" fill="#f2a678"/><rect x="226" y="212" width="108" height="12" rx="6" fill="#a5dcc9"/></svg></div>
+<h3>Recomendador de películas</h3><p class="fecha" style="margin:8px 0 14px;color:#cdebe0">Mayo de 2023. Prolog.</p><p>Sistema experto con enfoque declarativo que recomienda películas según el usuario, con búsqueda y filtros adaptables.</p></article>
+<article><div class="pic"><svg viewBox="0 0 560 300" aria-hidden="true"><rect x="60" y="135" width="10" height="30" rx="5" fill="#0d3032"/><rect x="80" y="107" width="10" height="86" rx="5" fill="#0d3032"/><rect x="100" y="111" width="10" height="78" rx="5" fill="#0d3032"/><rect x="120" y="130" width="10" height="40" rx="5" fill="#0d3032"/><rect x="140" y="134" width="10" height="33" rx="5" fill="#0d3032"/><rect x="160" y="118" width="10" height="64" rx="5" fill="#0d3032"/><rect x="180" y="112" width="10" height="77" rx="5" fill="#0d3032"/><rect x="200" y="114" width="10" height="71" rx="5" fill="#8a3b2c"/><rect x="220" y="79" width="10" height="143" rx="5" fill="#8a3b2c"/><rect x="240" y="69" width="10" height="162" rx="5" fill="#8a3b2c"/><rect x="260" y="97" width="10" height="107" rx="5" fill="#8a3b2c"/><rect x="280" y="98" width="10" height="104" rx="5" fill="#8a3b2c"/><rect x="300" y="89" width="10" height="122" rx="5" fill="#8a3b2c"/><rect x="320" y="105" width="10" height="90" rx="5" fill="#8a3b2c"/><rect x="340" y="115" width="10" height="70" rx="5" fill="#8a3b2c"/><rect x="360" y="122" width="10" height="55" rx="5" fill="#0d3032"/><rect x="380" y="107" width="10" height="85" rx="5" fill="#0d3032"/><rect x="400" y="120" width="10" height="61" rx="5" fill="#0d3032"/><rect x="420" y="114" width="10" height="73" rx="5" fill="#0d3032"/><rect x="440" y="88" width="10" height="123" rx="5" fill="#0d3032"/><rect x="460" y="101" width="10" height="98" rx="5" fill="#0d3032"/><rect x="480" y="133" width="10" height="34" rx="5" fill="#0d3032"/></svg></div>
+<h3>Recomendador de canciones</h3><p class="fecha" style="margin:8px 0 14px;color:#cdebe0">Febrero de 2024. Python, en equipo.</p><p>Recomienda canciones a partir de un texto. Limpia las letras con procesamiento de lenguaje natural y las compara con Word2Vec.</p><a class="ir" href="https://github.com/Chonyyy/Sistema-de-recomendacion-de-canciones">Ver el código</a></article>
+<article><div class="pic"><svg viewBox="0 0 560 300" aria-hidden="true"><g transform="translate(112 150) rotate(-6)"><rect x="-41" y="-84" width="82" height="168" rx="9" fill="#eef7f3"/><path d="M-28 0H28" stroke="#0d3032" stroke-width="3"/><g fill="#0d3032"><circle cx="-17" cy="-60" r="6.5"/><circle cx="17" cy="-26" r="6.5"/><circle cx="-17" cy="-26" r="6.5"/><circle cx="17" cy="-60" r="6.5"/><circle cx="-17" cy="-43" r="6.5"/><circle cx="17" cy="-43" r="6.5"/><circle cx="-17" cy="26" r="6.5"/><circle cx="17" cy="60" r="6.5"/><circle cx="-17" cy="60" r="6.5"/><circle cx="17" cy="26" r="6.5"/></g></g><g transform="translate(290 108) rotate(90)"><rect x="-41" y="-84" width="82" height="168" rx="9" fill="#eef7f3"/><path d="M-28 0H28" stroke="#0d3032" stroke-width="3"/><g fill="#0d3032"><circle cx="-17" cy="-60" r="6.5"/><circle cx="17" cy="-26" r="6.5"/><circle cx="-17" cy="-26" r="6.5"/><circle cx="17" cy="-60" r="6.5"/><circle cx="-17" cy="26" r="6.5"/><circle cx="17" cy="60" r="6.5"/></g></g><g transform="translate(440 178) rotate(8)"><rect x="-41" y="-84" width="82" height="168" rx="9" fill="#eef7f3"/><path d="M-28 0H28" stroke="#0d3032" stroke-width="3"/><g fill="#0d3032"><circle cx="-17" cy="-60" r="6.5"/><circle cx="17" cy="-26" r="6.5"/><circle cx="-17" cy="26" r="6.5"/><circle cx="17" cy="60" r="6.5"/><circle cx="-17" cy="60" r="6.5"/><circle cx="17" cy="26" r="6.5"/><circle cx="0" cy="43" r="6.5"/></g></g></svg></div>
+<h3>Simulador de dominó</h3><p class="fecha" style="margin:8px 0 14px;color:#cdebe0">Julio de 2022. C# y .NET 6.</p><p>Juego de consola con variantes de doble 6 y doble 9. Cada jugador puede tener su propia estrategia, y las reglas se cambian sin tocar el resto del código.</p><a class="ir" href="https://github.com/Chonyyy/Domino">Ver el código</a></article>
+</div></div></section>
+
+<style>
+.exp{background:var(--cobre)}.puesto{display:grid;grid-template-columns:1fr 1.5fr;gap:14px clamp(28px,6vw,96px);padding-top:clamp(40px,5vw,64px)}
+.puesto p+p{margin-top:12px}.puesto .d{margin-top:10px;font-weight:600}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin:clamp(36px,5vw,60px) 0 0}dt{font-stretch:125%;font-weight:700;font-size:20px;margin-bottom:6px}dd{margin:0}
+@media(max-width:760px){.puesto{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px}}
+</style>
+<section class="sec exp luz" id="experiencia"><div class="in"><h2>Experiencia y formación</h2>
+<div class="puesto"><div><h3>SBY Technologies</h3><p class="d">Desarrolladora Full Stack<br>09/2024 – Presente</p></div><div><p>Proyecto para el sector minero. Empecé en Quality Assurance con Postman y Selenium, pasé a frontend con Vue.js y después a Full Stack, con APIs RESTful en C# y Entity Framework sobre PostgreSQL.</p><p>También uso CesiumJS para visualizar terrenos y operaciones en 3D.</p></div></div>
+<div class="puesto"><div><h3>ECOCEM</h3><p class="d">Desarrolladora de Software<br>03/2023 – 01/2025</p></div><div><p>Aplicación corporativa creada desde cero para digitalizar los procesos de una comercializadora de cemento, dentro de un proyecto experimental con la Universidad de La Habana.</p><p>Frontend en React, backend en C# con Entity Framework y diseño de la base de datos relacional.</p></div></div>
+<div class="puesto"><div><h3>Universidad de La Habana</h3><p class="d">09/2021 – 04/2025</p></div><div><p>Licenciatura en Ciencias de la Computación, Facultad de Matemática y Computación (MATCOM).</p></div></div>
+</div></section>
+
+<section class="sec luz" id="tecnologias"><div class="in"><h2>Con qué trabajo</h2>
+<dl><div><dt>Frontend</dt><dd>Vue.js, React, TypeScript, JavaScript, HTML, CSS, CesiumJS</dd></div><div><dt>Backend</dt><dd>C#, .NET, Entity Framework, Python, FastAPI, Prolog</dd></div><div><dt>Bases de datos</dt><dd>PostgreSQL, SQL Server, MySQL</dd></div><div><dt>Calidad</dt><dd>Postman, Selenium, DevTools</dd></div><div><dt>Herramientas</dt><dd>Git, GitHub, VS Code, Jira, Docker, Swagger, Notion, Trello</dd></div><div><dt>Idiomas</dt><dd>Español nativo, inglés intermedio</dd></div></dl></div></section>
+</main>
+
+<style>
+footer{background:var(--hondo);color:#eef7f3}footer .in{display:grid;grid-template-columns:1fr 1.1fr;gap:48px clamp(28px,6vw,96px)}
+.mail{display:inline-block;margin:22px 0 14px;font-size:clamp(20px,2.3vw,28px);font-weight:600;overflow-wrap:anywhere}
+.campo{margin-bottom:20px}.campo label{display:block;font-weight:600;margin-bottom:8px}
+.campo input,.campo textarea{width:100%;padding:13px 14px;border:0;border-radius:4px;background:#eef7f3;color:var(--tinta);font-size:17px}.campo textarea{min-height:150px;resize:vertical;display:block}
+.campo [aria-invalid=true]{box-shadow:0 0 0 3px var(--cobre)}.err{color:#ffc09a;font-size:16px;margin-top:8px}.err:empty{display:none}
+#est{margin-top:16px}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="sec" id="contacto"><div class="in"><div><h2>Hablemos</h2><a class="mail" href="mailto:mlchony7@gmail.com">mlchony7@gmail.com</a><div class="fila" style="gap:4px 24px"><a class="ir" href="https://github.com/Chonyyy">GitHub</a><a class="ir" href="https://www.linkedin.com/in/maria-de-lourdes-choy-b850b72b0/">LinkedIn</a></div></div>
+<form id="form" novalidate><div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" aria-describedby="e1"><p class="err" id="e1"></p></div>
+<div class="campo"><label for="msj">Tu mensaje</label><textarea id="msj" aria-describedby="e2"></textarea><p class="err" id="e2"></p></div>
+<div class="fila"><button class="b" id="abrir">Abrir en mi correo</button><button class="b q" type="button" id="copiar">Copiar mensaje</button></div><p id="est" role="status"></p></form></div></footer>
+
+<script>
+{ // Menú móvil
+const b=document.getElementById('menu'),n=document.getElementById('nav'),set=v=>{n.classList.toggle('ab',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Cerrar':'Menú'};
+b.onclick=()=>set(!n.classList.contains('ab'));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('ab')){set(false);b.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.top'))set(false)});
+}
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{ // Terreno en WebGL2: malla en espacio de cámara, altura y luz en la GPU
+const cv=document.getElementById('terreno'),hero=document.getElementById('inicio'),bt=document.getElementById('pausa');
+const gl=cv.getContext('webgl2',{antialias:true,alpha:true});
+const fallo=()=>{hero.classList.add('fijo');cv.hidden=true;bt.hidden=true};
+if(!gl)fallo();else{
+const comun=`#version 300 es
+precision highp float;uniform float giro,prof;
+float ss(float a,float b,float v){return smoothstep(a,b,v);}
+float h(vec2 p){vec2 c=vec2(1.15,3.5),q=p-c;float s=sin(giro),k=cos(giro);q=mat2(k,s,-s,k)*q;p=q+c;
+float d=length(q*vec2(1.,.95))+.05*sin(atan(q.y,q.x)*5.);
+float b=(.5*sin(p.x*1.1+.6)*cos(p.y*.9)+.22*sin(p.x*2.3+p.y*1.7)+.08*cos(p.x*5.1-p.y*4.2))*ss(1.1,2.3,d)+.1;
+float t=min(max(1.-d/1.45,0.)*8.,6.),n=floor(t);return b-(n+ss(.62,1.,t-n))*.17*prof;}`;
+const vs=comun+`in vec2 a;uniform vec4 cam;out vec2 w;out float z;
+void main(){z=1.1*pow(9.,a.y);float x=a.x*z*cam.x*1.06;w=vec2(x+cam.y,z);float y=(cam.z-h(w))/z*1.24;
+gl_Position=vec4(x/cam.x,(cam.w*z-y*z),(z-5.)/5.*z*.9,z);}`;
+const fs=comun+`in vec2 w;in float z;uniform vec2 luz;out vec4 o;
+void main(){float e=.004+.0016*z;vec2 n=vec2(h(w-vec2(e,0))-h(w+vec2(e,0)),h(w-vec2(0,e))-h(w+vec2(0,e)))/(2.*e);
+float L=clamp((n.x*(-.55+luz.x)+n.y*(.35+luz.y)+.75)/max(1.,sqrt(dot(n,n)+1.)*.86),0.,1.05);
+vec2 q=(w-vec2(1.15,3.5))*vec2(1.,.95);float d=length(q);
+vec3 v=mix(vec3(.07,.243,.243),vec3(.408,.698,.612),L),c=mix(vec3(.36,.172,.157),vec3(.98,.69,.51),L);
+c=mix(c,v,ss(1.34,1.47,d));c=mix(v,c,prof);o=vec4(mix(c,vec3(.18,.408,.384),ss(3.2,8.8,z)*.97),1.);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+if(!gl.getProgramParameter(p,gl.LINK_STATUS))fallo();else{
+gl.useProgram(p);const U=n=>gl.getUniformLocation(p,n),u={g:U('giro'),f:U('prof'),c:U('cam'),l:U('luz')};
+const chico=innerWidth<760,N=chico?220:400,M=chico?380:560,P=new Float32Array((N+1)*(M+1)*2),I=new Uint32Array(N*M*6);
+let k=0;for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){P[k++]=i/N*2-1;P[k++]=j/M}
+k=0;for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;I.set([a,a+1,b,b,a+1,b+1],k);k+=6}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,P,gl.STATIC_DRAW);const at=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+let ang=0,prof=calma?1:0,mx=0,my=0,sx=0,sy=0,pas=0,ver=true,on=!calma,raf=0;
+const mide=()=>{const r=Math.min(devicePixelRatio||1,chico?1.5:1.75);cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;gl.viewport(0,0,cv.width,cv.height)};
+const pinta=()=>{const A=cv.clientWidth/cv.clientHeight,v=A<1,s=Math.min(1,scrollY/cv.clientHeight),foc=v?.95:1.247;
+gl.uniform1f(u.g,ang+sx*.22);gl.uniform1f(u.f,prof);gl.uniform4f(u.c,A/foc/2,v?1.02:.0,2.15+s*1.1+sy*.12,v?-.04:.2);gl.uniform2f(u.l,sx*.18,sy*.18);
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_INT,0)};
+const bucle=t=>{raf=0;const dt=Math.min(50,t-(pas||t));pas=t;if(on)ang+=dt*.00006;prof+=(1-prof)*Math.min(1,dt*.0024);if(prof>.999)prof=1;sx+=(mx-sx)*Math.min(1,dt*.004);sy+=(my-sy)*Math.min(1,dt*.004);pinta();pide()};
+const pide=()=>{if(!raf&&ver&&!document.hidden&&(on||prof<1))raf=requestAnimationFrame(bucle);else if(!raf)pas=0};
+const txt=()=>{bt.textContent=on?'Pausar terreno':'Mover terreno';bt.setAttribute('aria-pressed',!on)};
+bt.onclick=()=>{on=!on;txt();pas=0;pide()};txt();
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
+const ro=new ResizeObserver(()=>{mide();pinta()});ro.observe(cv);
+const io=new IntersectionObserver(e=>{ver=e[0].isIntersecting;pas=0;pide()});io.observe(hero);
+document.addEventListener('visibilitychange',()=>{pas=0;pide()});
+addEventListener('scroll',()=>{if(ver&&!raf)pinta()},{passive:true});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ver=false;fallo()});
+mide();pinta();pide();
+}}}
+{ // Comparador de árboles
+const A={c:'int Suma(int[] a)\n{\n  int s = 0;\n  foreach (int x in a)\n    s += x;\n  return s;\n}',t:['Método',['Parám.'],['Bloque',['='],['foreach',['+=']],['return']]]};
+const B=[{c:'int Total(int[] datos)\n{\n  int t = 0;\n  foreach (int d in datos)\n    t += d;\n  return t;\n}',t:A.t,m:'Cambian los nombres, no la estructura.'},
+{c:'int Suma(int[] a)\n{\n  int s = 0;\n  for (int i=0; i<a.Length; i++)\n    s += a[i];\n  return s;\n}',t:['Método',['Parám.'],['Bloque',['='],['for',['<'],['++'],['+=']],['return']]],m:'Mismo resultado, con otro tipo de bucle.'},
+{c:'int Fact(int n)\n{\n  if (n < 2)\n    return 1;\n  return n * Fact(n - 1);\n}',t:['Método',['Parám.'],['Bloque',['if',['<'],['return']],['return',['*']]]],m:'Solo comparten el esqueleto de un método.'}];
+const cuenta=t=>1+t.slice(1).reduce((s,c)=>s+cuenta(c),0);
+// Empareja nodos de arriba abajo, respetando el orden de los hijos
+const une=(a,b)=>{if(a[0]!==b[0])return[];const x=a.slice(1),y=b.slice(1),T=Array.from({length:x.length+1},()=>Array(y.length+1).fill([]));
+for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)T[i][j]=[T[i-1][j],T[i][j-1],[...T[i-1][j-1],...une(x[i-1],y[j-1])]].reduce((m,c)=>c.length>m.length?c:m);
+return[[a,b],...T[x.length][y.length]]};
+const copia=t=>[t[0],...t.slice(1).map(copia)];
+const dibuja=(id,t,si,d)=>{const H=66,L=[],E=[];let hoja=0;const pon=(n,z)=>{const h=n.slice(1).map(c=>pon(c,z+1)),x=h.length?(h[0].x+h[h.length-1].x)/2:hoja++,o={x,z,n};h.forEach(c=>E.push([o,c]));L.push(o);return o};pon(t,0);
+const V=innerWidth<800?330:440,W=Math.max(hoja,4),px=x=>(x+.5)*V/W,py=z=>24+z*H,w=Math.min(74,V/W-3),svg=document.getElementById(id);svg.setAttribute('viewBox',`0 0 ${V} 262`);svg.setAttribute('aria-label',d);
+svg.innerHTML=E.map(([a,b])=>`<line x1="${px(a.x)}" y1="${py(a.z)}" x2="${px(b.x)}" y2="${py(b.z)}"/>`).join('')+L.map(o=>`<g class="${si.has(o.n)?'si':''}"><rect x="${px(o.x)-w/2}" y="${py(o.z)-17}" width="${w}" height="34" rx="5"/><text x="${px(o.x)}" y="${py(o.z)+5}">${o.n[0].replace('<','&lt;')}</text></g>`).join('')};
+const bs=[...document.querySelectorAll('[data-m]')],muestra=i=>{const b=B[i],ta=copia(A.t),tb=copia(b.t),m=une(ta,tb),n=cuenta(ta);document.getElementById('ca').textContent=A.c;document.getElementById('cb').textContent=b.c;
+dibuja('ta',ta,new Set(m.map(x=>x[0])),'Árbol del primer programa');dibuja('tb',tb,new Set(m.map(x=>x[1])),'Árbol del segundo programa');
+document.getElementById('res').textContent=`Coinciden ${m.length} de los ${n} nodos del primero. ${b.m}`;bs.forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};
+let act=0;bs.forEach((x,i)=>x.onclick=()=>muestra(act=i));muestra(0);matchMedia('(max-width:799px)').addEventListener('change',()=>muestra(act));
+}
+{ // Simulación de contagio (S-I-R en cuadrícula)
+const cv=document.getElementById('ciudad'),c=cv.getContext('2d'),W=48,H=28,S=24,$=i=>document.getElementById(i),col=['#2f6f68','#f2a678','#eef7f3'];let g,d,run=false,ver=false,ult=0,usado=false;
+const calle=(x,y)=>x%8===7||y%7===6;
+const pinta=()=>{c.fillStyle='#0d3032';c.fillRect(0,0,cv.width,cv.height);const n=[0,0,0];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const s=g[y*W+x];if(s<0)continue;n[s]++;c.fillStyle=col[s];c.beginPath();c.arc(x*S+S,y*S+S,s===1?10:s===2?6:7.5,0,7);c.fill()}$('ns').textContent=n[0];$('ni').textContent=n[1];$('nr').textContent=n[2];return n[1]};
+const nueva=()=>{const v=$('vac').value/100;g=new Int8Array(W*H);d=new Uint8Array(W*H);for(let i=0;i<W*H;i++)g[i]=calle(i%W,i/W|0)?-1:Math.random()<v?2:0;foco(18,10);pinta()};
+const foco=(x,y)=>{let m=1e9,q=-1;for(let i=0;i<W*H;i++)if(g[i]===0){const e=(i%W-x)**2+((i/W|0)-y)**2;if(e<m){m=e;q=i}}if(q<0)return;x=q%W;y=q/W|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<W&&Y<H&&g[Y*W+X]===0){g[Y*W+X]=1;d[Y*W+X]=0}}};
+const paso=()=>{const o=g.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(o[i]!==1)continue;for(let k=0;k<2;k++){const X=x+(Math.random()*5|0)-2,Y=y+(Math.random()*5|0)-2;if(X>=0&&Y>=0&&X<W&&Y<H&&o[Y*W+X]===0&&Math.random()<.32)g[Y*W+X]=1}if(++d[i]>7)g[i]=2}};
+const est=v=>{run=v;$('play').textContent=v?'Pausar':'Iniciar';if(v)requestAnimationFrame(tic)};
+const tic=t=>{if(!run)return;if(ver&&t-ult>130){ult=t;paso();if(!pinta())return est(false)}requestAnimationFrame(tic)};
+$('play').onclick=()=>{usado=true;if(!run&&+$('ni').textContent===0)nueva();est(!run)};$('reset').onclick=()=>{usado=true;est(false);nueva()};
+$('vac').oninput=e=>{$('vv').textContent=e.target.value+' %';est(false);nueva()};
+cv.onclick=e=>{usado=true;const r=cv.getBoundingClientRect();foco((e.clientX-r.left)/r.width*W-.5|0,(e.clientY-r.top)/r.height*H-.5|0);if(pinta()&&!run)est(true)};
+$('vv').textContent=$('vac').value+' %';nueva();
+const io2=new IntersectionObserver(e=>{ver=e[0].isIntersecting;if(ver&&!usado&&!calma&&!run){usado=true;est(true)}},{threshold:.6});io2.observe(cv);
+}
+{ // Video del reproductor: arranca al verse y respeta la pausa
+const v=document.getElementById('repro');let auto=false,parado=calma;
+v.addEventListener('pause',()=>{if(!auto)parado=true});v.addEventListener('play',()=>{parado=false});
+new IntersectionObserver(e=>{if(e[0].isIntersecting){auto=false;if(!parado)v.play().catch(()=>{})}else if(!v.paused){auto=true;v.pause()}},{threshold:.5}).observe(v);
+}
+{ // Terminal
+const t=document.getElementById('term'),i=document.getElementById('cmd'),his=[];let pos=0;
+const F={'investigacion.txt':'Clasificación de similitud entre códigos de C#\nRevista de Ciencias Matemáticas, 12/2024','proyectos.txt':'Simulación de control de enfermedades\nCompilador para HULK\nReproductor de música distribuido\nRecomendador de películas\nRecomendador de canciones\nSimulador de dominó\nShell para Linux','experiencia.txt':'SBY Technologies, Desarrolladora Full Stack\nECOCEM, Desarrolladora de Software','contacto.txt':'mlchony7@gmail.com\ngithub.com/Chonyyy'};
+const di=(x,c)=>{const e=document.createElement('div');e.textContent=x;if(c)e.className=c;t.append(e);t.scrollTop=t.scrollHeight};
+const C={ayuda:()=>'ls, cat archivo, whoami, pwd, echo texto, clear',ls:()=>Object.keys(F).join('\n'),whoami:()=>'María de Lourdes Choy Fernández, desarrolladora Full Stack',pwd:()=>'/home/maria/portafolio',echo:a=>a.join(' '),cat:a=>!a.length?'Escribe un archivo, por ejemplo: cat proyectos.txt':Object.hasOwn(F,a[0])?F[a[0]]:`No existe ${a[0]}. Escribe ls para ver los archivos.`};C.help=C.ayuda;
+const corre=s=>{s=s.trim();if(!s)return;his.push(s);pos=his.length;const[c,...a]=s.split(/\s+/);if(c==='clear'){t.textContent='';return}di('$ '+s,'c');di(Object.hasOwn(C,c)?C[c](a):`No conozco ${c}. Escribe ayuda para ver los comandos.`)};
+document.getElementById('linea').onsubmit=e=>{e.preventDefault();corre(i.value);i.value=''};
+i.onkeydown=e=>{const m={ArrowUp:-1,ArrowDown:1}[e.key];if(m){e.preventDefault();pos=Math.max(0,Math.min(his.length,pos+m));i.value=his[pos]||''}};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>corre(b.textContent));corre('whoami');corre('ls');
+}
+{ // Contacto
+const $=i=>document.getElementById(i),n=$('nombre'),m=$('msj'),est=$('est');
+const val=()=>{let ok=true;[[m,'e2','Escribe tu mensaje.'],[n,'e1','Escribe tu nombre.']].forEach(([c,e,x])=>{const v=!c.value.trim();c.setAttribute('aria-invalid',v);$(e).textContent=v?x:'';if(v){ok=false;c.focus()}});est.textContent='';return ok};
+[[n,'e1'],[m,'e2']].forEach(([c,e])=>c.addEventListener('input',()=>{if(c.value.trim()){c.setAttribute('aria-invalid',false);$(e).textContent=''}}));
+$('form').onsubmit=e=>{e.preventDefault();if(!val())return;const a=document.createElement('a');a.href='mailto:mlchony7@gmail.com?subject='+encodeURIComponent('Mensaje de '+n.value.trim())+'&body='+encodeURIComponent(m.value.trim()+'\n\n'+n.value.trim());a.click();est.textContent='Revisa tu correo para enviarlo. Si no se abrió, copia el mensaje y escríbeme a mlchony7@gmail.com.'};
+$('copiar').onclick=async()=>{if(!val())return;const t=m.value.trim()+'\n\n'+n.value.trim();try{await navigator.clipboard.writeText(t);est.textContent='Mensaje copiado. Pégalo en un correo a mlchony7@gmail.com.'}catch{m.focus();m.select();est.textContent='No se pudo copiar solo. El texto está seleccionado: cópialo a mano.'}};
+}
+</script>
+</body>
+</html>
